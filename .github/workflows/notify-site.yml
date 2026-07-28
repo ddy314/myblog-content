@@ -1,0 +1,23 @@
+name: Notify website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger website deployment
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          CONTENT_SHA: ${{ github.sha }}
+        run: |
+          gh api --method POST repos/ddy314/myblog/dispatches \
+            -f event_type=content-updated \
+            -f "client_payload[content_sha]=$CONTENT_SHA"
