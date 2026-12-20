@@ -4,8 +4,9 @@ description: NeuroChess 4 Large 以 2,733 万参数超越上一代 V3，在相�
 date: 2026-12-20
 tags: [NeuroChess, 国际象棋, 机器学习]
 featured: true
-cover: /posts/neurochess-4-large/images/cover.svg
-coverAlt: NeuroChess 4 Large 与 V3 的相对 Elo 随搜索预算变化，基准为 Stockfish 18 的 8,000 节点。
+cover: /posts/neurochess-4-large/images/cover-hero-v2.webp
+coverThumbnail: /posts/neurochess-4-large/images/cover-feature-v2.webp
+coverAlt: NeuroChess 4 Large，黑褐色胶片背景上向外扩展的金色分形光纹。
 ---
 
 今天，我们推出 NeuroChess 4 Large，迄今为止我们最强大、最高效的国际象棋模型。它只有 2,733 万参数，约为上一代 V3 的六分之一，却在相同模拟次数下取得了高达 143 Elo 的提升，并将推理时间缩短了一半。
