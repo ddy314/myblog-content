@@ -18,6 +18,8 @@ coverAlt: NeuroChess 4 Large 五档搜索棋力缩放曲线，在 1,408 局统�
 
 **档位选择。** 我们为 NeuroChess 4 Large 划定了五个标准搜索档位，以适应不同的响应时间与分析深度需求。对于快速交互与日常对局，**Minimal（1,024 次模拟）** 与 **Low（2,048 次模拟）** 提供即时反馈；对于大多数研究与复盘场景，我们建议从默认档位 **Medium（4,096 次模拟）** 开始，它在棋力与耗时之间取得了最均衡的表现；当面对复杂的开局准备或关键残局分析时，可以向上切换至 **High（8,192 次模拟）** 或 **Max（16,384 次模拟）**。
 
+**安全与对齐。** 在发布前，我们对伴随棋力跃升而来的部署风险与系统边界进行了独立评估。按照我们的 **Frontier Chess Safety Framework（FCSF）**，NeuroChess 4 Large 是我们首个达到 **Chess Safety Level 3（CSL-3）** 部署标准的模型。完整的发布前评测、数据隔离审计与公平对弈规范详见下文「安全与对齐」一节。
+
 ::metric-grid
 ---
 eyebrow: "KEY RESULTS  ·  DEC 2026"
@@ -480,13 +482,92 @@ caption: "Iron Gate 基于 Stockfish MultiPV 目标评估单次前向 INT8 策�
 
 **已知边界。** 尽管在绝大多数基准上领先，NeuroChess 4 Large 仍在两类静默局面中略逊于 V3：在 158 道堡垒残局走法测试（`fortresses.epd`）中，4 Large 通过 65 题（41.1%），V3 通过 73 题（46.2%）；在 STS 主题细分中，王的活跃度（`STS11`：811 vs 826）与中心控制（`STS12`：775 vs 783）亦稍有回落。我们将这些具体短板作为后续数据配比与训练目标调整的明确依据。
 
-## 获取与后续方向
+## 安全与对齐
 
-NeuroChess 4 Large 的权重、代码、原生推理引擎与全部评估棋谱现已公开，所有推理均可在本地硬件离线完成。
+没有任何单一测试能够完整刻画一个高棋力模型在实际部署后的行为表现；因此，我们在发布前综合了多项独立评测、架构级约束与部署前审计证据。
 
-- **模型权重**：[Hugging Face · natsu314/NeuroChess-4-Large](https://huggingface.co/natsu314/NeuroChess-4-Large)（PyTorch EMA 权重，内嵌完整配置，内部预设键为 `medium`）
-- **源代码与快速上手**：[GitHub · ddy314/NeuroChess](https://github.com/ddy314/NeuroChess#quick-start)（含 CPU 单步评估、TensorRT INT8 导出与 C++/CUDA UCI 编译说明）
-- **搜索档位配置**：运行 UCI 引擎时，通过 `--simulations` 在 `1024`（Minimal）、`2048`（Low）、`4096`（Medium）、`8192`（High）与 `16384`（Max）之间切换
+### Frontier Chess Safety Framework 与 CSL-3
+
+长期以来，达到高水平国际象棋计算能力通常依赖专用硬件或长时间搜索。NeuroChess 4 Large 改变了这一部署门槛：一个 2,733 万参数的开源权重模型，能够在常规消费级笔记本 GPU 上完全离线地以 **245 ms**（Low）至 **480 ms**（Medium）的中位耗时运行，并在 High 档位（8,192 次模拟）超越 32,000 节点的 Stockfish 18（**+232 Elo** vs **+227 Elo**），在 Max 档位达到 **+262 Elo**。
+
+当接近顶尖水平且亚秒级响应的战术推理能力成为可本地复制的通用工具时，我们需要以更严格的框架来审视其规则可靠性、评估完整性与部署规范。按照我们的 **Frontier Chess Safety Framework（FCSF）**，NeuroChess 4 Large 是我们首个达到 **Chess Safety Level 3（CSL-3）** 部署标准的模型。
+
+### 发布前行为与校准评测
+
+我们在发布前围绕规则约束、校准稳定性与数据完整性完成了三类核心验证：
+
+- **规则边界与合法着法约束**：神经网络推理层（`neurochess/model.py` 与 `legal_ids` 编码）与原生 C++ 搜索层（`engine/src/mcts.hpp`，基于 `Disservin/chess-library` 的 `movegen::legalmoves`）均仅对预枚举的合法着法集合进行打分与展开，从结构上排除了自由文本式的非法着法生成与规则越界。在全部 **1,408** 局双色平衡标定对弈中，每一盘均以标准结果（`1-0`、`0-1` 或 `1/2-1/2`）正常终局，未出现任何非法着法判负或运行时中断。
+- **重大失误抑制与价值校准**：在 1,000 局面的 Iron Gate 评估集（单次前向 INT8）上，动作价值头引导后的重大失误率（`blunder_rate_15`，后悔值大于 0.15）从 V3 的 **10.5%** 降至 **8.7%**，在 250 道战术局面中从 **20.0%** 降至 **15.2%**；局面价值估计 MAE 从 **0.164** 降至 **0.152**，Brier 分数从 **0.135** 降至 **0.121**（`q_prior_regret` 从 **0.067** 降至 **0.053**）。与此同时，在静默堡垒残局（`fortresses.epd`）上，模型通过 **65 / 158**（V3 为 **73 / 158**），这表明在理论和棋的封闭局面中，价值估计仍可能高估优势方的胜率，该边界将在后续版本中持续跟踪与校准。
+- **评测去重审计与导出等价校验**：Iron Gate 通过 `scripts/build_iron_gate.py` 中的 `verify_zero_overlap` 审计规范化局面键，遍历全部 `.npy` 训练分片（含符号链接路径），确保评估集与训练集保持零重叠。在模型导出至 TensorRT 时，`neurochess/export.py` 的 `--verify-export` 选项会在 8 个校准探针上核验原始循环 PyTorch 模型与展开导出图之间的数值等价性，若最大绝对误差超过 `1e-3` 即中止导出流程。
+
+### 部署保障与公平对弈规范
+
+CSL-3 级别的离线战术推理能力在提升研究效率的同时，也对使用场景提出了明确的自律要求。NeuroChess 4 Large 面向离线复盘分析、开局准备、引擎基准测试与神经网络搜索研究设计，使用者在在线等级分平台及线下正式赛事中应遵循纯人类对弈规则与赛事公平准则。
+
+为保障外部可审计性，我们发布的全部基准测试 PGN（`docs/4-large/`）均统一标注了标准化的引擎标识与搜索预算；公开发布的权重文件绑定固定 SHA-256 校验摘要，支持在用户本地硬件上完全离线运行，并保持零遥测通信。
+
+## 可用性与使用指南
+
+NeuroChess 4 Large 的权重、源代码、原生推理引擎与全部评估棋谱现已公开。发布权重为内嵌完整配置的 PyTorch EMA 检查点（内部预设键为 `medium`），托管于 Hugging Face，完整工程代码与 C++/CUDA 引擎托管于 GitHub，所有推理均可在本地硬件离线完成，无需依赖外部 API。
+
+### 在 CPU 上评估任意局面
+
+准备 Python 3.11+ 环境后，即可克隆仓库、校验权重并运行单次前向局面评估：
+
+```bash
+git clone https://github.com/ddy314/NeuroChess.git
+cd NeuroChess
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+mkdir -p models
+curl -fL -o models/neurochess-4-large.pt \
+  https://huggingface.co/natsu314/NeuroChess-4-Large/resolve/main/neurochess-4-large.pt
+echo '4461c0517dcfa1b25218318b1a2c2e7c477e88ee6da591a7681e6c72fcfe4406  models/neurochess-4-large.pt' | sha256sum -c -
+python -m neurochess.predict --device cpu --model models/neurochess-4-large.pt
+```
+
+输出将展示胜、和、负概率分布以及各合法着法的策略先验与动作价值估计。传入 `--fen` 可直接检视任意局面；例如，以下命令可在零搜索条件下复现前文第 39 局中 `30. Qxh7+` 的首位预测（先验 **66.3%**，**Q = +0.953**）：
+
+```bash
+python -m neurochess.predict --device cpu --model models/neurochess-4-large.pt \
+  --fen '6rk/3nqrpp/2p1p3/2PpBpR1/3P3Q/1P3P1P/5P1K/6R1 w - - 1 30'
+```
+
+### 部署原生 TensorRT UCI 引擎
+
+运行完整树搜索引擎需要 NVIDIA GPU、CUDA Toolkit、TensorRT 10+、CMake 3.24+、C++17 编译器，以及与本地 SDK 版本匹配的 `tensorrt` Python 包。完成依赖安装后，导出量化推理计划（`--verify-export` 将执行导出前后的循环展开等价校验）并编译二进制文件：
+
+```bash
+pip install -e '.[export]'
+python -m neurochess.export --model models/neurochess-4-large.pt --out models/ \
+  --name neurochess-4-large-int8 --loops 4 --quant int8 --verify-export
+cmake -S engine -B engine/build -DTENSORRT_ROOT=/path/to/TensorRT
+cmake --build engine/build -j
+```
+
+随后启动 UCI 引擎，并可将同一条命令直接注册至 En Croissant、CuteChess、Nibbler 或 Arena 等兼容 UCI 协议的图形界面：
+
+```bash
+./engine/build/neurochess --engine models/neurochess-4-large-int8.plan \
+  --uci --history-free --batch 32 --q-prior-beta 2 --cache 32768 \
+  --time -1 --simulations 4096
+```
+
+### 档位参数与资源归档
+
+通过调整 `--simulations` 参数即可在五个标准搜索档位之间切换：
+
+| 搜索档位 | `--simulations` | 相对 Elo（SF18 8k = 0） | 推荐场景 |
+| --- | ---: | ---: | --- |
+| **Minimal** | `1024` | **+39** | 极速初筛与轻量对弈 |
+| **Low** | `2048` | **+84** | 日常交互对局与快速复盘 |
+| **Medium**（默认） | `4096` | **+180** | 棋力与响应耗时均衡的常规分析 |
+| **High** | `8192` | **+232** | 复杂开局准备与中局深挖 |
+| **Max** | `16384` | **+262** | 关键残局求解与离线基准评估 |
+
+- **模型权重**：[Hugging Face · natsu314/NeuroChess-4-Large](https://huggingface.co/natsu314/NeuroChess-4-Large)
+- **源代码与测试**：[GitHub · ddy314/NeuroChess](https://github.com/ddy314/NeuroChess#quick-start)
 - **完整报告与棋谱**：[docs/4-large/](https://github.com/ddy314/NeuroChess/tree/main/docs/4-large)（含对阵 V3 与 Stockfish 18 的三组完整 PGN）
 
 ::callout{title="评估数据归档" tone="info" label="Reproducibility"}
