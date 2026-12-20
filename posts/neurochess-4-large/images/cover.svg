@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F2ECE1"/>
+    </linearGradient>
+    <linearGradient id="curveWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D96B43" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D96B43" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bgGlow)"/>
+  <g opacity="0.26">
+    <rect x="698.0" y="158.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="814.0" y="158.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="930.0" y="158.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="1046.0" y="158.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="640.0" y="216.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="756.0" y="216.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="872.0" y="216.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="988.0" y="216.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="698.0" y="274.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="814.0" y="274.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="930.0" y="274.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="1046.0" y="274.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="640.0" y="332.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="756.0" y="332.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="872.0" y="332.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="988.0" y="332.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="698.0" y="390.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="814.0" y="390.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="930.0" y="390.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+    <rect x="1046.0" y="390.0" width="58.0" height="58.0" rx="4" fill="#DDD2C0"/>
+  </g>
+  <line x1="588" y1="84" x2="588" y2="590" stroke="#DFD6C7" stroke-width="1"/>
+  <rect x="78" y="138" width="46" height="3.5" rx="1.75" fill="#D96B43"/>
+  <text x="78" y="172" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="13" font-weight="600" fill="#8A8378" letter-spacing="1.8">DEC 2026  ·  MODEL RELEASE</text>
+  <text x="78" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="58" font-weight="700" fill="#181817" letter-spacing="-1.6">NeuroChess</text>
+  <text x="78" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="58" font-weight="700" fill="#D96B43" letter-spacing="-1.6">4 Large</text>
+  <text x="78" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="22" font-weight="400" fill="#4F463F" letter-spacing="-0.2">A new frontier in neural chess intelligence.</text>
+  <line x1="78" y1="422" x2="526" y2="422" stroke="#DFD6C7" stroke-width="1"/>
+  <text x="78" y="468" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="30" font-weight="700" fill="#181817">+262</text>
+  <text x="78" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13" fill="#6E6A63">Max Elo vs SF18 8k</text>
+  <text x="242" y="468" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="30" font-weight="700" fill="#2D6A56">+143</text>
+  <text x="242" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13" fill="#6E6A63">Peak gain vs V3</text>
+  <text x="412" y="468" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="30" font-weight="700" fill="#D96B43">27.3M</text>
+  <text x="412" y="492" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13" fill="#6E6A63">5.7× smaller</text>
+  <text x="78" y="578" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" fill="#8A8378" letter-spacing="0.4">1,408 color-paired games  ·  Joint Bradley–Terry MLE</text>
+  <text x="626.0" y="114" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="11.5" font-weight="600" fill="#8A8378" letter-spacing="1.4">RELATIVE ELO BY SEARCH TIER</text>
+  <text x="1118.0" y="114" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#6E6A63" text-anchor="end">SF18 @ 8k = 0</text>
+  <line x1="626.0" y1="399.3" x2="1118.0" y2="399.3" stroke="#8F877B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1118.0" y="393.3" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#4F463F" text-anchor="end">SF18 8k</text>
+  <line x1="626.0" y1="302.7" x2="1118.0" y2="302.7" stroke="#B8B0A2" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="1118.0" y="296.7" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#8A8378" text-anchor="end">SF18 16k</text>
+  <line x1="626.0" y1="224.1" x2="1118.0" y2="224.1" stroke="#B8B0A2" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="1118.0" y="218.1" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#8A8378" text-anchor="end">SF18 32k</text>
+  <polygon points="672.0,399.3 672.0,368.9 772.0,334.4 872.0,260.1 972.0,220.0 1072.0,196.5 1072.0,399.3" fill="url(#curveWash)"/>
+  <polyline fill="none" stroke="#6E7782" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="772.0,411.3 872.0,369.7 972.0,330.4"/>
+  <circle cx="772.0" cy="411.3" r="6.5" fill="#F6F2EA" stroke="#5C646E" stroke-width="2.6"/>
+  <text x="772.0" y="435.3" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="600" fill="#5C646E" text-anchor="middle">−16</text>
+  <circle cx="872.0" cy="369.7" r="6.5" fill="#F6F2EA" stroke="#5C646E" stroke-width="2.6"/>
+  <text x="872.0" y="393.7" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="600" fill="#5C646E" text-anchor="middle">+38</text>
+  <circle cx="972.0" cy="330.4" r="6.5" fill="#F6F2EA" stroke="#5C646E" stroke-width="2.6"/>
+  <text x="972.0" y="354.4" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="600" fill="#5C646E" text-anchor="middle">+89</text>
+  <polyline fill="none" stroke="#D96B43" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" points="672.0,368.9 772.0,334.4 872.0,260.1 972.0,220.0 1072.0,196.5"/>
+  <circle cx="672.0" cy="368.9" r="8" fill="#D96B43" stroke="#FAF8F3" stroke-width="3"/>
+  <text x="672.0" y="350.9" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="700" fill="#B94E2A" text-anchor="middle">+39</text>
+  <circle cx="772.0" cy="334.4" r="8" fill="#D96B43" stroke="#FAF8F3" stroke-width="3"/>
+  <text x="772.0" y="316.4" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="700" fill="#B94E2A" text-anchor="middle">+84</text>
+  <circle cx="872.0" cy="260.1" r="8" fill="#D96B43" stroke="#FAF8F3" stroke-width="3"/>
+  <text x="872.0" y="242.1" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="700" fill="#B94E2A" text-anchor="middle">+180</text>
+  <circle cx="972.0" cy="220.0" r="8" fill="#D96B43" stroke="#FAF8F3" stroke-width="3"/>
+  <text x="972.0" y="202.0" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="700" fill="#B94E2A" text-anchor="middle">+232</text>
+  <circle cx="1072.0" cy="196.5" r="8" fill="#D96B43" stroke="#FAF8F3" stroke-width="3"/>
+  <text x="1072.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="14" font-weight="700" fill="#B94E2A" text-anchor="middle">+262</text>
+  <text x="672.0" y="524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#181817" text-anchor="middle">Minimal</text>
+  <text x="772.0" y="524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#181817" text-anchor="middle">Low</text>
+  <text x="872.0" y="524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#181817" text-anchor="middle">Medium</text>
+  <text x="972.0" y="524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#181817" text-anchor="middle">High</text>
+  <text x="1072.0" y="524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#181817" text-anchor="middle">Max</text>
+  <line x1="626" y1="492" x2="1118" y2="492" stroke="#CEC9BE" stroke-width="1"/>
+  <circle cx="640" cy="574" r="5" fill="#D96B43"/>
+  <text x="652" y="578" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13" font-weight="600" fill="#181817">4 Large (27.3M)</text>
+  <circle cx="798" cy="574" r="5" fill="#F6F2EA" stroke="#5C646E" stroke-width="2.4"/>
+  <text x="810" y="578" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Noto Sans SC', Arial, sans-serif" font-size="13" fill="#5C646E">V3 (155.5M)</text>
+  <text x="1118" y="578" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" fill="#2D6A56" font-weight="600" text-anchor="end">+59.4 Elo / 2×</text>
+</svg>
