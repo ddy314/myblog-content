@@ -1,28 +1,21 @@
 ---
 title: Introducing NeuroChess 4 Large
-description: NeuroChess 4 Large 以仅为上一代 1/5.7 的参数量（2,733 万），在同算力档位下领先 V3 100 至 143 Elo，并在 Max 档位达到 Stockfish 18（8,000 节点）之上 +262 Elo。
+description: NeuroChess 4 Large 以 2,733 万参数超越上一代 V3，在相近的实际推理时间内提升 196 Elo，并在 16,384 次模拟下击败 32,000 节点的 Stockfish 18。
 date: 2026-12-20
 tags: [NeuroChess, 国际象棋, 机器学习]
 featured: true
 cover: /posts/neurochess-4-large/images/cover.svg
-coverAlt: NeuroChess 4 Large 五档搜索棋力缩放曲线，在 1,408 局统一标定中最高达到 Stockfish 18（8,000 节点）之上 +262 Elo
+coverAlt: NeuroChess 4 Large 与 V3 的相对 Elo 随搜索预算变化，基准为 Stockfish 18 的 8,000 节点。
 ---
 
-::lead
-今天，我们发布 **NeuroChess 4 Large**。它以 2,733 万参数——仅为上一代 V3 模型规模的 1/5.7——在战术计算、价值评估、战略规划与算力效率四个维度上取得了显著推进。
-::
+今天，我们推出 NeuroChess 4 Large，迄今为止我们最强大、最高效的国际象棋模型。它只有 2,733 万参数，约为上一代 V3 的六分之一，却在相同模拟次数下取得了高达 143 Elo 的提升，并将推理时间缩短了一半。
 
-在涵盖 1,408 局双色平衡开局的统一标定中，NeuroChess 4 Large 在所有受测搜索档位下均显著超越 V3，同算力领先幅度达到 **100 至 143 Elo**。它在 **Low 档位（每步 2,048 次模拟）** 下的棋力已接近 V3 在 **High 档位（每步 8,192 次模拟）** 下的水平；在 **Max 档位（每步 16,384 次模拟）** 下，模型达到 Stockfish 18（每步 8,000 节点）之上 **+262 Elo**，并超越了每步搜索 32,000 节点的 Stockfish 18。
+在每步 16,384 次模拟的预算下，NeuroChess 4 Large 对阵 Stockfish 18（32,000 节点）取得 58.6% 的对局得分率。在相近的实际响应时间内，它比 V3 高出 196 Elo。这也是 NeuroChess 首次在如此小的参数规模下取得这一水平的实战表现。
 
-更紧凑的参数规模同样带来了直接的推理收益。在每步 2,048 次模拟下，4 Large 的单步中位搜索耗时降至上一代的约一半。因此，模型在常规笔记本级 GPU 上即能够以更短的响应时间运行更高强度的搜索预算。
-
-**档位选择。** 我们为 NeuroChess 4 Large 划定了五个标准搜索档位，以适应不同的响应时间与分析深度需求。对于快速交互与日常对局，**Minimal（1,024 次模拟）** 与 **Low（2,048 次模拟）** 提供即时反馈；对于大多数研究与复盘场景，我们建议从默认档位 **Medium（4,096 次模拟）** 开始，它在棋力与耗时之间取得了最均衡的表现；当面对复杂的开局准备或关键残局分析时，可以向上切换至 **High（8,192 次模拟）** 或 **Max（16,384 次模拟）**。
-
-**安全与对齐。** 在发布前，我们对伴随棋力跃升而来的部署风险与系统边界进行了独立评估。按照我们的 **Frontier Chess Safety Framework（FCSF）**，NeuroChess 4 Large 是我们首个达到 **Chess Safety Level 3（CSL-3）** 部署标准的模型。完整的发布前评测、数据隔离审计与公平对弈规范详见下文「安全与对齐」一节。
+我们正在开放模型权重、完整推理引擎与评估结果。模型无需 API 或远程服务器，可以在消费级 NVIDIA GPU 上完全离线运行。
 
 ::metric-grid
 ---
-eyebrow: "KEY RESULTS  ·  DEC 2026"
 columns: 4
 items:
   - label: "Max 档位相对棋力"
@@ -31,16 +24,16 @@ items:
     suffix: " Elo"
     detail: "以 Stockfish 18（8k 节点）= 0 为基准"
     tone: accent
-  - label: "High 档位同算力提升"
+  - label: "High 档位同模拟预算提升"
     prefix: "+"
     number: 143
     suffix: " Elo"
-    detail: "全档位领先 V3 +100 至 +143 Elo"
+    detail: "共同受测档位领先 V3 +100 至 +143 Elo"
     tone: sage
-  - label: "追平 V3 高档位算力缩减"
+  - label: "接近 V3 High 所需模拟次数"
     number: 4
-    suffix: "×"
-    detail: "2,048 次模拟逼近 V3 8,192 次模拟"
+    suffix: "× 更少"
+    detail: "2,048 vs 8,192 次模拟"
     tone: ink
   - label: "模型参数量"
     number: 27.3
@@ -51,26 +44,24 @@ items:
 ---
 ::
 
-## 评估 NeuroChess 4 Large
+## 更强的棋力
 
-**基准表现。** 在统一搜索预算（每步 2,048 次模拟）下的对比评估表明，NeuroChess 4 Large 在几乎所有核心指标上均较 V3 实现了清晰的跃迁。在与 V3 的 64 局直接对抗中，它取得 20 胜、39 和、5 负（得分率 **61.7%**）；在对阵 Stockfish 18（8,000 节点）的 64 局对弈中，得分率从 V3 的 **44.5%** 提升至 **64.8%**（26 胜、31 和、7 负）。在 1,500 道战略题（STS）中，模型得分提高 534 分至 **12,276 / 15,000（81.8%）**；在 ZPTS 战术测试中与 V3 持平（20 / 30）。静默堡垒残局仍为当前边界，V3 领先 8 题。
+在 64 局与 V3 的直接对抗中，NeuroChess 4 Large 以 20 胜、39 和、5 负取得 61.7% 的得分率。对阵每步搜索 8,000 节点的 Stockfish 18 时，这一得分率从 V3 的 44.5% 提升至 64.8%。在 STS 战略测试中，新模型取得 81.8% 的得分，并在 15 个战略主题中的 13 项领先。ZPTS 表现持平，堡垒残局仍是我们需要改进的领域。
 
 ::chart-bar
 ---
-eyebrow: "BENCHMARK SUITE  ·  2,048 SIMULATIONS"
 title: "核心对抗与基准测试对比"
-subtitle: "同预算 2,048 次模拟下，4 Large 在对局得分与战略基准上全面领先 V3。"
+subtitle: "每步 2,048 次模拟 · 对局得分率或基准得分率（%）"
 orientation: horizontal
 max: 100
 unit: "%"
-referenceLine: 50
 legend:
   - key: l4
     label: "4 Large (27.3M)"
-    color: "#d96b43"
+    color: "#a23b2a"
   - key: v3
     label: "V3 (155.5M)"
-    color: "#b5bdc6"
+    color: "#a7a7a7"
 items:
   - label: "vs Stockfish 18 (8k)"
     sub: "26–31–7"
@@ -79,7 +70,7 @@ items:
       v3: 44.5
     delta: "+20.3 pp"
     deltaTone: sage
-  - label: "直接对弈 (64 局)"
+  - label: "4 Large vs V3 (64 局)"
     sub: "20–39–5"
     values:
       l4: 61.7
@@ -111,31 +102,19 @@ caption: "所有对阵均采用 32 个平衡开局交换黑白各战一盘。STS
 ---
 ::
 
-**搜索档位与计算效率。** 为在同一尺度上比较全部五个档位与不同节点预算的 Stockfish 18，我们基于 22 组共 1,408 局双色平衡对局执行联合 Bradley–Terry MLE 标定，以 Stockfish 18（8,000 节点）作为相对 0 Elo 基准。
+## 更少的计算，更强的表现
+
+我们在 22 组、共 1,408 局交换黑白的对局中，以联合 Bradley–Terry 最大似然估计统一标定棋力，把 Stockfish 18（每步 8,000 节点）设为 0 Elo。4 Large 在 Low 档位已经接近 V3 的 High 档位；在 Medium 和 High 档位，领先幅度进一步扩大至 142 和 143 Elo。
 
 ::chart-line
 ---
-eyebrow: "PLAYING STRENGTH  ·  JOINT BRADLEY–TERRY MLE"
-title: "五档搜索棋力缩放曲线"
-subtitle: "统一相对 Elo 标定（1,408 局双色平衡对局，Stockfish 18 @ 8,000 nodes = 0 Elo）。"
+title: "棋力随搜索预算的变化"
+subtitle: "1,408 局 · 相对 Elo，Stockfish 18（8,000 节点）= 0"
 yLabel: "相对 Elo（SF18 8k = 0）"
 yMin: -185
 yMax: 385
 yFormat: elo
 yTicks: [-100, 0, 100, 200, 300]
-stats:
-  - label: "算力缩放斜率"
-    value: "+59.4 Elo / 2×"
-    sub: "对数线性拟合 R² = 0.97"
-    tone: accent
-  - label: "同档领先 V3"
-    value: "+100 至 +143 Elo"
-    sub: "Low / Medium / High"
-    tone: sage
-  - label: "标定总对局"
-    value: "1,408 局"
-    sub: "22 组 × 64 局完赛"
-    tone: ink
 xCategories:
   - label: "Minimal"
     sub: "1,024 sims"
@@ -164,7 +143,7 @@ referenceLines:
 series:
   - id: nc4-fit
     name: "对数线性拟合 (+59.4 / 2×)"
-    color: "#d96b43"
+    color: "#a23b2a"
     dashed: true
     strokeWidth: 1.7
     labelPosition: none
@@ -175,8 +154,7 @@ series:
         y: 278.4
   - id: nc4
     name: "NeuroChess 4 Large (27.3M)"
-    color: "#d96b43"
-    area: true
+    color: "#a23b2a"
     labelPosition: top
     points:
       - xIndex: 0
@@ -196,7 +174,7 @@ series:
         display: "+262"
   - id: v3
     name: "NeuroChess V3 (155.5M)"
-    color: "#5c646e"
+    color: "#777777"
     hollow: true
     strokeWidth: 2.5
     labelPosition: bottom
@@ -210,18 +188,7 @@ series:
       - xIndex: 3
         y: 89.1
         display: "+89"
-callout:
-  xIndex: 2
-  fromY: 38.3
-  toY: 180.1
-  label: "+142 Elo vs V3"
-  offsetX: 12
-annotation:
-  fromXIndex: 1
-  toXIndex: 3
-  y: 89.1
-  label: "≈ V3 High（少用 4× 模拟）"
-caption: "NeuroChess 运行 TensorRT INT8 推理，Stockfish 18 为单线程 64 MB 哈希。悬停任意节点查看具体档位标定值。"
+caption: "NeuroChess 运行 TensorRT INT8 推理，Stockfish 18 为单线程 64 MB 哈希。"
 ---
 ::
 
@@ -233,11 +200,53 @@ caption: "NeuroChess 运行 TensorRT INT8 推理，Stockfish 18 为单线程 64 
 | **High** | 8,192 | **+232** | +89 | **+143** | 16k: 68.0% · 32k: 51.6% · 64k: 38.3% |
 | **Max** | 16,384 | **+262** | — | — | 32k: 58.6% · 64k: 43.0% · 128k: 36.7% |
 
-这些结果同时揭示了显著的效率提升。在每步 2,048 次模拟下，4 Large 将单步中位搜索耗时从 V3 的 **507 ms** 缩短至 **245 ms**（下降 51.6%）。当搜索预算翻倍至 **Medium 档位（4,096 次模拟）** 时，4 Large 的中位耗时为 **480 ms**，仍低于 V3 在 Low 档位下的耗时，而相对棋力已从 **−16 Elo** 跃升至 **+180 Elo**。换言之，在相近的实际响应时间内，新一代模型提供了接近 200 Elo 的净增益。
+在每步 2,048 次模拟下，4 Large 将中位搜索耗时从 507 ms 降至 245 ms。将预算翻倍至 4,096 次模拟后，它仍比 V3 的 Low 档位更快，同时获得 196 Elo 的提升。就四个具备实测耗时的档位而言，4 Large 构成了新的性能与推理时间前沿。
 
-## 战术计算与强制序列
+::chart-line
+---
+title: "棋力与推理时间"
+subtitle: "相对 Elo · 单步中位搜索耗时（对数刻度）"
+yMin: -50
+yMax: 210
+yFormat: elo
+yTicks: [-50, 0, 50, 100, 150, 200]
+xCategories:
+  - label: "250 ms"
+  - label: "500 ms"
+  - label: "1,000 ms"
+series:
+  - id: l4-latency
+    name: "NeuroChess 4 Large"
+    color: "#a23b2a"
+    labelPosition: top
+    points:
+      - xIndex: -0.026498928183401074
+        y: 84.0
+        display: "+84"
+      - xIndex: 0.9417373519966538
+        y: 180.1
+        display: "+180"
+  - id: v3-latency
+    name: "NeuroChess V3"
+    color: "#777777"
+    hollow: true
+    labelPosition: bottom
+    points:
+      - xIndex: 1.0203137293245996
+        y: -15.6
+        display: "−16"
+      - xIndex: 1.9956219979984902
+        y: 38.3
+        display: "+38"
+caption: "实测 TensorRT INT8 中位耗时，仅展示同时具有耗时与 Elo 标定数据的 Low / Medium 档位；不外推未测量的时间点。"
+---
+::
 
-在需要精确算路的尖锐局面中，NeuroChess 4 Large 展现出更可靠的候选排序与更低的失误倾向。在 Iron Gate 的 250 道战术评估局面（单次前向、关闭树搜索）上，模型将策略 Top-1 命中率从 **78.0%** 提升至 **81.6%**，Top-3 命中率从 **91.2%** 提升至 **95.6%**；策略平均后悔值从 **0.131** 降至 **0.106**，在动作价值引导下的重大失误率（后悔值超过 0.15）从 **20.0%** 下降至 **15.2%**。
+我们为 4 Large 提供五个标准档位，默认使用 Medium（4,096 次模拟）。快速对弈可以使用 Minimal / Low，更深入的离线分析则可以采用 High / Max。
+
+## 在搜索之前理解局面
+
+我们希望模型能够更早地识别重要的候选着法。在 Iron Gate 的 250 道战术局面中，即使关闭树搜索，4 Large 也能将首选着法命中率从 78.0% 提高至 81.6%，Top-3 命中率从 91.2% 提高至 95.6%。动作价值引导下的重大失误率从 20.0% 降至 15.2%。
 
 在对阵 Stockfish 18（8,000 节点）的第 39 局中，这一直觉能力得到了直观体现。双方子力均衡，白方存在唯一两步强制杀棋 `30. Qxh7+`。在关闭树搜索的条件下，4 Large 的原始策略网络以 **66.3%** 的概率将该弃后手排在首位，并给出 **Q = +0.953** 的极高动作价值估计。
 
@@ -288,13 +297,11 @@ sourceUrl: "https://github.com/ddy314/NeuroChess/blob/main/docs/4-large/vs-sf18.
 ---
 ::
 
-## 价值评估与反直觉决策
+## 超越直觉
 
-我们在评估中观察到一个一致的现象：随着搜索预算的增加，NeuroChess 4 Large 相对 V3 的优势进一步扩大，从 Low 档位的 **+100 Elo** 增长至 Medium 与 High 档位的 **+142 / +143 Elo**。
+优秀的棋手有时必须放弃最显而易见的一步。对 NeuroChess 来说，策略头预测可能的着法，动作价值头则尝试判断每一步的长期回报。在 Iron Gate 全部 1,000 个局面上，4 Large 将局面价值 MAE 从 **0.164** 降至 **0.152**，将动作价值引导后的先验后悔值从 **0.067** 降至 **0.053**，重大失误率从 **10.5%** 降至 **8.7%**。这意味着当策略网络受到局部表象影响、倾向于选择表面顺手的着法时，动作价值头（Q）能够更可靠地识别长期回报更高的反直觉续着，从而引导树搜索避开陷阱。
 
-支撑这一现象的关键在于更准确的价值校准。在 Iron Gate 全部 1,000 个局面上，4 Large 将局面价值 MAE 从 **0.164** 降至 **0.152**，将动作价值引导后的先验后悔值从 **0.067** 降至 **0.053**，重大失误率从 **10.5%** 降至 **8.7%**。这意味着当策略网络受到局部表象影响、倾向于选择表面顺手的着法时，动作价值头（Q）能够更可靠地识别长期回报更高的反直觉续着，从而引导树搜索避开陷阱。
-
-在对阵 Stockfish 18（32,000 节点，节点预算为 4 Large 模拟次数的 4 倍）的两盘关键对局中，这一机制发挥了决定性作用。
+在对阵 Stockfish 18（32,000 节点）的两盘关键对局中，这一机制发挥了决定性作用。
 
 在第 36 局的复杂中后局里，顺手吃马的 `37... fxg3` 是最直观的候选，4 Large 自身的策略头也将其排在首位（先验 **29.9%**）。然而 Stockfish 18（深度 18）显示，该着法会令局势跌至 **−0.23**，而 `Rc2` 与 `Rxb2` 均为 **0.00** 和棋。在零搜索条件下，4 Large 的动作价值头为 **`37... Re3+`** 给出了全场最高的 **Q = +0.862**，引导搜索锁定全场唯一胜招（**+4.45**）。
 
@@ -418,7 +425,7 @@ sourceLabel: "来源：next-wsd-sf18-matrix · Max vs SF18 32k 第 41 局"
 ---
 ::
 
-## 战略规划与阶段表现
+## 战略理解
 
 在需要长期布局与局面理解的 1,500 道战略测试题（STS，2,048 次模拟）中，NeuroChess 4 Large 得分从 V3 的 **11,742（78.3%）** 提高至 **12,276（81.8%）**，净增 534 分，并在 15 个主题中的 13 项取得领先。增幅最为突出的领域包括开放线与斜线利用（`STS02`，+73）、格子腾让（`STS04`，+71）、破坏对手兵链（`STS01`，+66）、局面简化（`STS10`，+57）以及后翼兵推进（`STS09`，+57）。
 
@@ -426,19 +433,18 @@ sourceLabel: "来源：next-wsd-sf18-matrix · Max vs SF18 32k 第 41 局"
 
 ::chart-bar
 ---
-eyebrow: "ZERO-SEARCH INTUITION  ·  IRON GATE"
-title: "分阶段单次前向策略 Top-1 命中率"
-subtitle: "在最考验长期规划的开局后与中局阶段，4 Large 相对 V3 取得最大幅度的直觉增益。"
-orientation: vertical
+title: "零搜索策略命中率"
+subtitle: "Iron Gate · 单次前向 Top-1（%）"
+orientation: horizontal
 max: 100
 unit: "%"
 legend:
   - key: l4
     label: "4 Large (27.3M)"
-    color: "#d96b43"
+    color: "#a23b2a"
   - key: v3
     label: "V3 (155.5M)"
-    color: "#b5bdc6"
+    color: "#a7a7a7"
 items:
   - label: "总体"
     sub: "1,000 题"
@@ -446,35 +452,35 @@ items:
     values:
       l4: 73.2
       v3: 69.8
-    delta: "+3.4"
+    delta: "+3.4 pp"
     deltaTone: sage
   - label: "开局后"
     sub: "100 题"
     values:
       l4: 51.0
       v3: 42.0
-    delta: "+9.0"
+    delta: "+9.0 pp"
     deltaTone: sage
   - label: "中局"
     sub: "300 题"
     values:
       l4: 65.0
       v3: 60.3
-    delta: "+4.7"
+    delta: "+4.7 pp"
     deltaTone: sage
   - label: "战术"
     sub: "250 题"
     values:
       l4: 81.6
       v3: 78.0
-    delta: "+3.6"
+    delta: "+3.6 pp"
     deltaTone: sage
   - label: "残局"
     sub: "350 题"
     values:
       l4: 80.6
       v3: 80.0
-    delta: "+0.6"
+    delta: "+0.6 pp"
     deltaTone: sage
 caption: "Iron Gate 基于 Stockfish MultiPV 目标评估单次前向 INT8 策略一致率，并同步用于训练期间的模型选择。"
 ---
@@ -482,29 +488,11 @@ caption: "Iron Gate 基于 Stockfish MultiPV 目标评估单次前向 INT8 策�
 
 **已知边界。** 尽管在绝大多数基准上领先，NeuroChess 4 Large 仍在两类静默局面中略逊于 V3：在 158 道堡垒残局走法测试（`fortresses.epd`）中，4 Large 通过 65 题（41.1%），V3 通过 73 题（46.2%）；在 STS 主题细分中，王的活跃度（`STS11`：811 vs 826）与中心控制（`STS12`：775 vs 783）亦稍有回落。我们将这些具体短板作为后续数据配比与训练目标调整的明确依据。
 
-## 安全与对齐
+## 局限性与负责任的使用
 
-没有任何单一测试能够完整刻画一个高棋力模型在实际部署后的行为表现；因此，我们在发布前综合了多项独立评测、架构级约束与部署前审计证据。
+NeuroChess 4 Large 在全部 1,408 局标定对局中均正常完赛。原生搜索与神经网络策略层受合法着法集合约束；Iron Gate 的局面去重审计与导出等价校验脚本也随工程公开。值得强调的是，Iron Gate 同时用于训练期间模型选择，因此这组成绩不应视为完全独立的泛化测试。静默堡垒与长期防守仍是模型的重要局限。
 
-### Frontier Chess Safety Framework 与 CSL-3
-
-长期以来，达到高水平国际象棋计算能力通常依赖专用硬件或长时间搜索。NeuroChess 4 Large 改变了这一部署门槛：一个 2,733 万参数的开源权重模型，能够在常规消费级笔记本 GPU 上完全离线地以 **245 ms**（Low）至 **480 ms**（Medium）的中位耗时运行，并在 High 档位（8,192 次模拟）超越 32,000 节点的 Stockfish 18（**+232 Elo** vs **+227 Elo**），在 Max 档位达到 **+262 Elo**。
-
-当接近顶尖水平且亚秒级响应的战术推理能力成为可本地复制的通用工具时，我们需要以更严格的框架来审视其规则可靠性、评估完整性与部署规范。按照我们的 **Frontier Chess Safety Framework（FCSF）**，NeuroChess 4 Large 是我们首个达到 **Chess Safety Level 3（CSL-3）** 部署标准的模型。
-
-### 发布前行为与校准评测
-
-我们在发布前围绕规则约束、校准稳定性与数据完整性完成了三类核心验证：
-
-- **规则边界与合法着法约束**：神经网络推理层（`neurochess/model.py` 与 `legal_ids` 编码）与原生 C++ 搜索层（`engine/src/mcts.hpp`，基于 `Disservin/chess-library` 的 `movegen::legalmoves`）均仅对预枚举的合法着法集合进行打分与展开，从结构上排除了自由文本式的非法着法生成与规则越界。在全部 **1,408** 局双色平衡标定对弈中，每一盘均以标准结果（`1-0`、`0-1` 或 `1/2-1/2`）正常终局，未出现任何非法着法判负或运行时中断。
-- **重大失误抑制与价值校准**：在 1,000 局面的 Iron Gate 评估集（单次前向 INT8）上，动作价值头引导后的重大失误率（`blunder_rate_15`，后悔值大于 0.15）从 V3 的 **10.5%** 降至 **8.7%**，在 250 道战术局面中从 **20.0%** 降至 **15.2%**；局面价值估计 MAE 从 **0.164** 降至 **0.152**，Brier 分数从 **0.135** 降至 **0.121**（`q_prior_regret` 从 **0.067** 降至 **0.053**）。与此同时，在静默堡垒残局（`fortresses.epd`）上，模型通过 **65 / 158**（V3 为 **73 / 158**），这表明在理论和棋的封闭局面中，价值估计仍可能高估优势方的胜率，该边界将在后续版本中持续跟踪与校准。
-- **评测去重审计与导出等价校验**：Iron Gate 通过 `scripts/build_iron_gate.py` 中的 `verify_zero_overlap` 审计规范化局面键，遍历全部 `.npy` 训练分片（含符号链接路径），确保评估集与训练集保持零重叠。在模型导出至 TensorRT 时，`neurochess/export.py` 的 `--verify-export` 选项会在 8 个校准探针上核验原始循环 PyTorch 模型与展开导出图之间的数值等价性，若最大绝对误差超过 `1e-3` 即中止导出流程。
-
-### 部署保障与公平对弈规范
-
-CSL-3 级别的离线战术推理能力在提升研究效率的同时，也对使用场景提出了明确的自律要求。NeuroChess 4 Large 面向离线复盘分析、开局准备、引擎基准测试与神经网络搜索研究设计，使用者在在线等级分平台及线下正式赛事中应遵循纯人类对弈规则与赛事公平准则。
-
-为保障外部可审计性，我们发布的全部基准测试 PGN（`docs/4-large/`）均统一标注了标准化的引擎标识与搜索预算；公开发布的权重文件绑定固定 SHA-256 校验摘要，支持在用户本地硬件上完全离线运行，并保持零遥测通信。
+我们希望 NeuroChess 4 Large 用于离线复盘、开局研究和引擎评估。请遵守线上平台和赛事关于引擎辅助的公平竞技规则。这个项目没有外部安全认证，棋力数据也不代表任何独立机构的全球排名。
 
 ## 可用性与使用指南
 
